@@ -1272,99 +1272,147 @@
 <!-- Залипающий баннер-кнопка -->
 <button class="sticky-banner" id="stickyBanner">новинка</button>
 
+<div id="videoPopup" class="popup-overlay" style="display: none;">
+  <div class="popup-content">
+    <button id="closeVideoPopup" type="button" aria-label="Закрыть">&times;</button>
+    <video id="popupVideo" controls playsinline muted loop style="width: 100%; display: block;"></video>
+    <div id="videoPopupBadge"></div>
+  </div>
+</div>
+
+<button id="videoStickyBanner" type="button" style="display: none;">
+  С Новым Годом!
+</button>
+
+
+
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const popup = document.getElementById("customPopup");
-    const closeBtn = document.getElementById("closePopup");
-    const stickyBanner = document.getElementById("stickyBanner");
-    const popupImg = document.getElementById("popupImg");
-    const popupBadge = document.getElementById("popupBadge"); // Ссылка на плашку с текстом
+document.addEventListener("DOMContentLoaded", () => {
+  // --- Первое окно (слайдер) ---
+  const popup = document.getElementById("customPopup");
+  const closeBtn = document.getElementById("closePopup");
+  const stickyBanner = document.getElementById("stickyBanner");
+  const popupImg = document.getElementById("popupImg");
+  const popupBadge = document.getElementById("popupBadge");
 
-    // 1. Контент для слайдера: связка «картинка + текст»
-    const slides = [
-      {
-        img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/2.jpg",
-        text: "Ланчмат 38*38"
-      },
-      {
-        img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/3.jpg",
-        text: "Водоотталкивающая ткань"
-      },
-      {
-        img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/1.jpg",
-        text: "3600₽"
-      },
+  const slides = [
+    { img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/2.jpg", text: "Ланчмат 38*38" },
+    { img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/3.jpg", text: "Водоотталкивающая ткань" },
+    { img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/1.jpg", text: "3600₽" },
+    { img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/1.jpg", text: "Новогоднее предложение" }
+  ];
 
-       {
-        img: "Ланчмат/Ланчматы/Ланчмат_Новогодние часы/1.jpg",
-        text: "Новогоднее предложение"
-      }
-    ];
-    
-    let currentIndex = 0;
-    let sliderInterval = null;
+  // --- Настройки второго окна (подставьте свои видео и текст) ---
+  const videoContent = {
+    src: "video/new year.mp4",
+    text: "С наступающим Новым Годом!",
+    bannerText: "С Новым Годом!"
+  };
 
-    // 2. Функция для смены контента с анимацией
-    function changeSlide() {
-      // Добавляем класс скрытия (запускается CSS transition)
-      popupImg.classList.add("popup-fade-hidden");
-      popupBadge.classList.add("popup-fade-hidden");
+  let currentIndex = 0;
+  let sliderInterval = null;
 
-      // Ждем 400мс (время анимации), пока элементы станут прозрачными, и меняем контент
-      setTimeout(() => {
-        currentIndex = (currentIndex + 1) % slides.length;
-        
-        popupImg.src = slides[currentIndex].img;
-        popupBadge.textContent = slides[currentIndex].text;
+  function changeSlide() {
+    popupImg.classList.add("popup-fade-hidden");
+    popupBadge.classList.add("popup-fade-hidden");
 
-        // Возвращаем видимость
-        popupImg.classList.remove("popup-fade-hidden");
-        popupBadge.classList.remove("popup-fade-hidden");
-      }, 400); 
-    }
-
-    // 3. Управление слайдером
-    function startSlider() {
-      if (!sliderInterval) {
-        // Меняем слайд каждые 3.5 секунды (с учетом времени на анимацию)
-        sliderInterval = setInterval(changeSlide, 3500); 
-      }
-    }
-
-    function stopSlider() {
-      clearInterval(sliderInterval);
-      sliderInterval = null;
-    }
-
-    // Появление окна через 10 секунд
     setTimeout(() => {
-      popup.style.display = "flex";
-      startSlider();
-    }, 10000);
+      currentIndex = (currentIndex + 1) % slides.length;
+      popupImg.src = slides[currentIndex].img;
+      popupBadge.textContent = slides[currentIndex].text;
 
-    // Закрытие окна
-    function closePopupAndShowBanner() {
-      popup.style.display = "none";
-      stickyBanner.style.display = "block";
-      stopSlider();
+      popupImg.classList.remove("popup-fade-hidden");
+      popupBadge.classList.remove("popup-fade-hidden");
+    }, 400);
+  }
+
+  function startSlider() {
+    if (!sliderInterval) {
+      sliderInterval = setInterval(changeSlide, 3500);
     }
+  }
 
-    closeBtn.addEventListener("click", closePopupAndShowBanner);
+  function stopSlider() {
+    clearInterval(sliderInterval);
+    sliderInterval = null;
+  }
 
-    popup.addEventListener("click", (e) => {
-      if (e.target === popup) {
-        closePopupAndShowBanner();
-      }
-    });
+  // --- Второе окно (видео) ---
+  const videoPopup = document.getElementById("videoPopup");
+  const closeVideoBtn = document.getElementById("closeVideoPopup");
+  const videoStickyBanner = document.getElementById("videoStickyBanner");
+  const popupVideo = document.getElementById("popupVideo");
+  const videoPopupBadge = document.getElementById("videoPopupBadge");
 
-    // Открытие окна по кнопке
-    stickyBanner.addEventListener("click", () => {
-      stickyBanner.style.display = "none";
-      popup.style.display = "flex";
-      startSlider();
-    });
+  popupVideo.src = videoContent.src;
+  videoPopupBadge.textContent = videoContent.text;
+  videoPopupBadge.style.display = videoContent.text ? "" : "none";
+  if (videoContent.bannerText) {
+    videoStickyBanner.textContent = videoContent.bannerText;
+  }
+
+  let videoPopupScheduled = false;
+  let videoTimer = null;
+
+  function openVideoPopup() {
+    videoStickyBanner.style.display = "none";
+    videoPopup.style.display = "flex";
+    popupVideo.play().catch(() => {});
+  }
+
+  function closeVideoPopupAndShowBanner() {
+    clearTimeout(videoTimer);
+    videoPopup.style.display = "none";
+    popupVideo.pause();
+    videoStickyBanner.style.display = "block";
+  }
+
+  // Появление первого окна через 10 секунд
+  setTimeout(() => {
+    popup.style.display = "flex";
+    startSlider();
+  }, 10000);
+
+  // Закрытие первого окна и запуск второго через 3 секунды
+  function closePopupAndShowBanner() {
+    popup.style.display = "none";
+    stickyBanner.style.display = "block";
+    stopSlider();
+
+    if (!videoPopupScheduled) {
+      videoPopupScheduled = true;
+      videoTimer = setTimeout(openVideoPopup, 3000);
+    }
+  }
+
+  closeBtn.addEventListener("click", closePopupAndShowBanner);
+  popup.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      closePopupAndShowBanner();
+    }
   });
+
+  // Повторное открытие первого окна по его баннеру
+  stickyBanner.addEventListener("click", () => {
+    clearTimeout(videoTimer);
+    stickyBanner.style.display = "none";
+    popup.style.display = "flex";
+    startSlider();
+  });
+
+  // Закрытие второго окна (крестик и клик по фону)
+  closeVideoBtn.addEventListener("click", closeVideoPopupAndShowBanner);
+  videoPopup.addEventListener("click", (e) => {
+    if (e.target === videoPopup) {
+      closeVideoPopupAndShowBanner();
+    }
+  });
+
+  // Повторное открытие второго окна по его баннеру
+  videoStickyBanner.addEventListener("click", openVideoPopup);
+});
 </script>
+
 
 
 

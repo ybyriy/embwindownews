@@ -1239,4 +1239,85 @@ li {
   color: #000;
   display: block;
   margin-bottom: 2px;
+}
+
+#videoPopup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 16px;
+}
+
+#videoPopup .popup-content {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+#closeVideoPopup {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+#videoPopupBadge {
+  padding: 10px 14px;
+  font-family: "Good Vibes Pro", cursive, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#videoStickyBanner {
+  position: fixed;
+  right: 20px;
+  bottom: 64px;
+  z-index: 9998;
+  display: none;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #6d071a;
+  color: #fff;
+  cursor: pointer;
+}
+
+#videoPopup #popupVideo {
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: block;
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+}
+
+#videoPopup #closeVideoPopup {
+  z-index: 10;
 }/*# sourceMappingURL=style.css.map */
